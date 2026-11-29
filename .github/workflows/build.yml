@@ -124,9 +124,12 @@ jobs:
         run: |
           Invoke-WebRequest -Uri "https://libsdl.org/release/SDL2-2.28.3.zip" -OutFile "SDL2.zip"
           Expand-Archive -Path SDL2.zip -DestinationPath ./android/app/jni/
+          Remove-Item -Path ./android/app/jni/SDL -Recurse -Force -ErrorAction SilentlyContinue
           Rename-Item ./android/app/jni/SDL2-2.28.3 SDL
       - name: Move & Copy stuff
         run: |
+          Remove-Item -Path ./android/app/jni/src -Recurse -Force -ErrorAction SilentlyContinue
+          cmd /c mklink /J android\app\jni\src .
           Copy-Item -Path ./dependencies/all/theoraplay -Destination ./dependencies/android/app/jni/src/dependencies/android/
           Copy-Item -Path ./dependencies/android/app/jni/src/dependencies/android\* -Destination ./dependencies/
           Copy-Item -Path ./dependencies/android/app/jni/src/dependencies/android/libogg/ -Destination ./dependencies/android/ -recurse
