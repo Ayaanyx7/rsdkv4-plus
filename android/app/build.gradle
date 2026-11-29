@@ -12,7 +12,7 @@ def folderPath = "/RSDK/v4-plus"
 
 android {
     ndkVersion "22.1.7171670"
-    compileSdkVersion 29
+    compileSdkVersion 30
     defaultConfig {
         if (buildAsApplication) {
             if (project.hasProperty("RETRO_ANDROID_APP_ID")) {
